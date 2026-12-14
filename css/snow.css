@@ -1,0 +1,306 @@
+/* Local New Year design preview — shared by every clinic page. */
+:root {
+    --winter-gold: #e8a71d;
+    --winter-ink: #172135;
+    --winter-blue: #e8f0ff;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+    html,
+    body {
+    overflow-x: clip;
+    }
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 48% -12%, rgba(255,255,255,.98) 0, rgba(255,255,255,.46) 36%, transparent 65%),
+        linear-gradient(155deg, #eef3ff 0%, #e5edff 40%, #f5f8ff 100%);
+    background-attachment: fixed;
+}
+
+/* Frosted glass header and warm holiday booking button. */
+header {
+    background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(246,249,255,.95));
+    -webkit-backdrop-filter: blur(12px) saturate(1.08);
+    backdrop-filter: blur(12px) saturate(1.08);
+    border-bottom: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 5px 18px rgba(73, 98, 143, .12);
+}
+
+.header-top,
+.header-bottom {
+    position: relative;
+    z-index: 2;
+    max-width: min(1360px, 84vw);
+}
+
+.header-address {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 15px 8px 38px;
+    border: 1px solid rgba(255,255,255,.76);
+    border-radius: 999px;
+    background: rgba(255,255,255,.28);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+    color: #1d2533;
+    white-space: nowrap;
+}
+
+.header-address::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    width: 17px;
+    height: 17px;
+    background: url("../media/icon-location.svg") center / contain no-repeat;
+}
+
+.header-address .phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 0;
+    padding-left: 13px;
+    border-left: 1px solid rgba(75, 92, 122, .18);
+    color: #1d2533;
+}
+
+.header-address .phone::before {
+    content: "";
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    background: url("../media/icon-calendar.svg") center / contain no-repeat;
+}
+
+.online-btn {
+    position: relative;
+    padding: 10px 26px;
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 18px;
+    color: #17130a;
+    background: linear-gradient(180deg, #ffe78d 0%, #ffc83f 46%, #f2a914 100%);
+    box-shadow: inset 0 2px 1px rgba(255,255,255,.92), 0 0 0 1px rgba(239,181,52,.25), 0 0 16px 4px rgba(255,185,48,.3), 0 6px 15px rgba(224,157,26,.3);
+    animation: holiday-cta-glow 4.8s ease-in-out infinite;
+}
+
+.header-right img { width: 42px; height: 42px; }
+.online-btn:hover { background: linear-gradient(180deg, #fff0ae 0%, #ffd45a 46%, #f5b421 100%); }
+
+/* Real snowy fir garland hangs below the navigation without crossing its labels. */
+header::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    bottom: -84px;
+    height: 84px;
+    background: url("../media/winter-header-garland.png") center top / 100% 100% no-repeat;
+    filter: drop-shadow(0 0 8px rgba(255, 191, 68, .2)) drop-shadow(0 5px 7px rgba(90, 122, 168, .16));
+}
+
+.winter-corner {
+    position: absolute;
+    z-index: 0;
+    top: -62px;
+    width: clamp(360px, 38vw, 520px);
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 5px 11px rgba(55, 72, 103, .13));
+}
+
+.winter-corner-left { left: -260px; transform: scaleX(-1); }
+.winter-corner-right { right: -250px; }
+
+.site-snow {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Icy frame and snowbanks for the home page carousel. */
+.main-container {
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+    width: min(100%, 1760px);
+    max-width: 1760px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: clamp(24px, 2vw, 36px);
+    --winter-tree-width: clamp(220px, 19vw, 320px);
+    --winter-tree-half: clamp(110px, 9.5vw, 160px);
+}
+
+.slider-container.hero-slider {
+    flex: 0 1 min(1200px, 62vw);
+    min-width: 0;
+    width: min(1200px, 62vw);
+    max-width: 1200px;
+    height: 500px;
+    margin: 100px 0 20px;
+    border: 3px solid rgba(255, 210, 111, .98);
+    border-radius: 28px;
+    box-shadow: 0 0 0 2px rgba(255,255,255,.72), 0 0 24px rgba(255, 190, 75, .55), 0 12px 34px rgba(59, 76, 112, .22);
+}
+
+.winter-snowbank {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    bottom: -125px;
+    width: 100vw;
+    height: 205px;
+    transform: translateX(-50%);
+    background: url("../media/winter-snowbank.svg") bottom center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+.winter-decor-pair {
+    position: absolute;
+    z-index: 0;
+    right: calc(50% - 50vw);
+    bottom: -96px;
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(10px, 1vw, 18px);
+    pointer-events: none;
+}
+
+.winter-gifts {
+    position: relative;
+    z-index: 1;
+    width: clamp(210px, 18vw, 300px);
+    height: auto;
+    filter: drop-shadow(0 10px 16px rgba(62, 76, 110, .2));
+}
+
+.winter-side-tree {
+    position: relative;
+    z-index: 0;
+    width: var(--winter-tree-width);
+    height: auto;
+    max-height: min(72vh, 680px);
+    max-width: none;
+    margin-left: calc(0px - var(--winter-tree-half));
+    transform: translateX(var(--winter-tree-half));
+    object-fit: contain;
+    object-position: right bottom;
+    filter: drop-shadow(0 8px 22px rgba(33, 45, 64, .2));
+}
+
+.text-container {
+    position: relative;
+    z-index: 1;
+    flex: .85 1 0;
+    min-width: 0;
+    max-width: 700px;
+    color: var(--winter-ink);
+}
+.text-container h1 {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 52px;
+    color: #11131a;
+    font-size: clamp(2rem, 2.15vw, 2.75rem);
+    line-height: 1.15;
+}
+
+.text-container h1::before {
+    content: "";
+    position: absolute;
+    top: -47px;
+    right: -6px;
+    width: 78px;
+    height: 68px;
+    background: url("../media/santa-hat.svg") center / contain no-repeat;
+    transform: rotate(13deg);
+}
+
+.text-container h1::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    bottom: -15px;
+    width: 180px;
+    height: 18px;
+    background: url("../media/holiday-swoosh.svg") center / contain no-repeat;
+}
+
+.text-container p { color: #20232b; line-height: 1.7; }
+
+.about,
+.custom-slider-section {
+    background-color: rgba(244, 248, 255, .52);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+@keyframes holiday-cta-glow {
+    0%, 100% { box-shadow: inset 0 2px 1px rgba(255,255,255,.85), 0 0 0 1px rgba(239,181,52,.2), 0 0 12px 3px rgba(255,185,48,.24), 0 5px 12px rgba(224,157,26,.24); }
+    50% { box-shadow: inset 0 2px 1px rgba(255,255,255,.98), 0 0 0 2px rgba(239,181,52,.32), 0 0 22px 8px rgba(255,185,48,.43), 0 7px 18px rgba(224,157,26,.38); }
+}
+
+@media (max-width: 900px) {
+    .header-address { gap: 8px; padding-right: 10px; font-size: 13px; }
+    .header-address .phone { padding-left: 9px; }
+    .header-right img { width: 36px; height: 36px; }
+    .winter-corner { width: 380px; top: -58px; }
+    .winter-corner-left { left: -205px; }
+    .winter-corner-right { right: -180px; }
+    .main-container { --winter-tree-width: 205px; --winter-tree-half: 102px; }
+    .winter-decor-pair { right: calc(50% - 50vw); bottom: -76px; gap: 12px; }
+    .winter-gifts { width: 195px; }
+    .winter-side-tree { max-height: 55vh; opacity: .76; }
+    header::after { bottom: -64px; height: 64px; }
+}
+
+@media (max-width: 1200px) {
+    .main-container { flex-direction: column; align-items: center; }
+    .slider-container.hero-slider {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+        height: clamp(340px, 50vw, 500px);
+        margin: 60px 0 0;
+    }
+    .text-container { flex: none; width: 100%; max-width: 760px; }
+}
+
+@media (max-width: 600px) {
+    .header-address { display: none; }
+    .winter-corner { width: 300px; top: -45px; opacity: .58; }
+    .winter-corner-left { left: -160px; }
+    .winter-corner-right { right: -135px; }
+    .main-container { --winter-tree-width: 132px; --winter-tree-half: 40px; }
+    .winter-decor-pair { right: 0; bottom: -66px; gap: 8px; }
+    .winter-gifts { display: block; width: 142px; }
+    .winter-side-tree { max-height: 38vh; opacity: .5; }
+    .winter-snowbank { height: 115px; bottom: -65px; }
+    header::after { bottom: -50px; height: 50px; }
+    .slider-container.hero-slider { border-radius: 18px; }
+    .text-container h1::before { width: 50px; height: 44px; top: -33px; right: -5px; }
+    .text-container h1::after { width: 130px; left: calc(50% - 65px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-snow { display: none; }
+    .online-btn { animation: none; }
+}
