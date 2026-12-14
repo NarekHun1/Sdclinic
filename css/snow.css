@@ -295,7 +295,10 @@ header::after {
     .winter-side-tree { max-height: 38vh; opacity: .5; }
     .winter-snowbank { height: 115px; bottom: -65px; }
     header::after { bottom: -50px; height: 50px; }
-    .slider-container.hero-slider { border-radius: 18px; }
+    .slider-container.hero-slider {
+        margin-top: 130px;
+        border-radius: 18px;
+    }
     .text-container h1::before { width: 50px; height: 44px; top: -33px; right: -5px; }
     .text-container h1::after { width: 130px; left: calc(50% - 65px); }
 }
