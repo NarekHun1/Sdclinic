@@ -290,9 +290,24 @@ header::after {
     .winter-corner-left { left: -160px; }
     .winter-corner-right { right: -135px; }
     .main-container { --winter-tree-width: 132px; --winter-tree-half: 40px; }
-    .winter-decor-pair { right: 0; bottom: -66px; gap: 8px; }
-    .winter-gifts { display: block; width: 142px; }
-    .winter-side-tree { max-height: 38vh; opacity: .5; }
+    .winter-decor-pair {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 165px;
+        margin-top: 8px;
+    }
+    .winter-gifts { display: block; width: 130px; }
+    .winter-side-tree {
+        width: 132px;
+        max-height: 165px;
+        margin-left: 0;
+        transform: none;
+        opacity: .7;
+    }
     .winter-snowbank { height: 115px; bottom: -65px; }
     header::after { bottom: -50px; height: 50px; }
     .slider-container.hero-slider {
